@@ -1,0 +1,1 @@
+Our goal is to build a C++ program that can validate infix expressions, then converts them into postfix, builds an expression tree to display prefix form and a sideways tree, and calculate numeric expressions (while handling letters and division by zero).
