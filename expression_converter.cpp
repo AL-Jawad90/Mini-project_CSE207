@@ -109,23 +109,22 @@ void infixToPostfix(char infix[], char postfix[]) {
         if (c == ' ') {
             continue;
         }
-        else if (isalnum(c)) {              // operand: send straight to output
+        else if (isalnum(c)) {             
             postfix[j++] = c;
         }
-        else if (c == '(') {                // opening bracket: push
+        else if (c == '(') {                
             push(c);
         }
-        else if (c == ')') {                // closing bracket: pop until '('
+        else if (c == ')') {                
             while (peek() != '(') {
                 postfix[j++] = pop();
             }
-            pop();                          // remove '('
+            pop();                          
         }
-        else {                              // operator
+        else {                             
             while (top != -1 && peek() != '(') {
                 int p1 = precedence(peek());
                 int p2 = precedence(c);
-                // pop if the top is stronger, or equal (but ^ goes right to left, so it waits)
                 if (p1 > p2 || (p1 == p2 && c != '^')) {
                     postfix[j++] = pop();
                 } else {
@@ -136,7 +135,7 @@ void infixToPostfix(char infix[], char postfix[]) {
         }
     }
 
-    while (top != -1) {                     // empty the stack
+    while (top != -1) {                   
         postfix[j++] = pop();
     }
     postfix[j] = '\0';
@@ -151,17 +150,16 @@ Node* buildTree(char postfix[]) {
         Node* node = newNode(c);
 
         if (isOperator(c)) {
-            node->right = popNode();        // the second operand was pushed last
+            node->right = popNode();        
             node->left = popNode();
         }
-        pushNode(node);                     // operands and finished sub-trees go on the stack
+        pushNode(node);                  
     }
-    return popNode();                       // the last node is the root
-}
+    return popNode();                       
 
 //Evaluate the tree
 double evaluate(Node* root) {
-    if (root->left == NULL && root->right == NULL) {    // leaf: a number
+    if (root->left == NULL && root->right == NULL) {   
         return root->data - '0';
     }
     double a = evaluate(root->left);
